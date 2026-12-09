@@ -9,6 +9,7 @@ import { Hero } from "@/components/landing/hero";
 import { PackageShowcase } from "@/components/landing/package-showcase";
 import { SecurityComparison } from "@/components/landing/security-comparison";
 import { SiteFooter } from "@/components/site-footer";
+import { socialMetadata } from "@/lib/social-metadata";
 import { source } from "@/lib/source";
 
 const title = "Azmara Platform — Reactive, local-first, security-first";
@@ -19,8 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/" },
-  twitter: { title, description },
+  ...socialMetadata({ title, description, url: "/" }),
 };
 
 /** The number on the design system section comes from the docs, so it cannot go stale. */
