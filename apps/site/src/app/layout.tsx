@@ -26,13 +26,12 @@ export const metadata: Metadata = {
     title: siteName,
     description,
     url: siteUrl,
-    images: [{ url: "/logo-mark.png", width: 408, height: 408, alt: siteName }],
   },
+  // The card image comes from opengraph-image.tsx and twitter-image.tsx in this folder.
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteName,
     description,
-    images: ["/logo-mark.png"],
   },
 };
 

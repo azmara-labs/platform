@@ -14,6 +14,14 @@ const config = {
         destination: "https://platform.azmara.io/docs/:path*",
         permanent: true,
       },
+      // The Vercel project's default address still answers; send it to the real domain so links
+      // and search rankings do not split across two hosts.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "docs-azmara-io.vercel.app" }],
+        destination: "https://platform.azmara.io/:path*",
+        permanent: true,
+      },
     ];
   },
 };

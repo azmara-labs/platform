@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ComponentMeta } from "@/components/component-meta";
 import { markdownUrl } from "@/lib/markdown-url";
 import { getMDXComponents } from "@/lib/mdx-components";
+import { socialMetadata } from "@/lib/social-metadata";
 import { source } from "@/lib/source";
 
 interface PageProps {
@@ -73,7 +74,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: page.url, types: { "text/markdown": markdownUrl(page.url) } },
-    openGraph: { title, description, url: page.url },
-    twitter: { title, description },
+    ...socialMetadata({ title, description, url: page.url }),
   };
 }
