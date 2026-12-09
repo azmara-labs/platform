@@ -52,6 +52,10 @@ overrides:
   # 2026-10-29: GHSA-3f7j-7jwc-fxfj (Windows command injection in services()),
   # fixed in 5.33.16. Only reachable via shadcn > @dotenvx/dotenvx (dev tooling).
   systeminformation: '>=5.33.16 <6'
+  # 2026-12-09: GHSA-ghv9-86vm-4v8m and a second advisory (Windows command and argument injection
+  # via batch files), fixed in 7.1.0. The tree only had 7.0.6, so this stays in the same major.
+  # Only reachable via shadcn > @dotenvx/dotenvx > execa (dev tooling).
+  cross-spawn: '>=7.1.0 <8'
 
 allowBuilds:
   '@biomejs/biome': true
