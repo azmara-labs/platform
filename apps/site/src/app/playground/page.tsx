@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import { App } from "./App";
 
 const title = "Playground — Azmara Platform";
@@ -9,8 +10,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/playground" },
-  openGraph: { title, description, url: "/playground" },
-  twitter: { title, description },
+  ...socialMetadata({ title, description, url: "/playground" }),
 };
 
 export default function PlaygroundPage() {
