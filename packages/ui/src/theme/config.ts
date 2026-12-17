@@ -8,14 +8,7 @@ import { FIXED_ROLES, isOverridableRole, type OverridableRole } from "./roles.js
 import { assertFont, assertRadius } from "./validate.js";
 
 type ColourOption =
-  | "brand"
-  | "brandDark"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "info"
-  | "destructive";
+  "brand" | "brandDark" | "primary" | "secondary" | "success" | "warning" | "info" | "destructive";
 
 /**
  * A theme as stored: what `createTheme` takes, parsed and validated, narrowed to what JSON can

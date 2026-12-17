@@ -7,12 +7,7 @@ import { Spinner } from "../spinner/spinner.js";
 import { toastManager } from "./toast.js";
 
 export type ToasterPosition =
-  | "top-left"
-  | "top-center"
-  | "top-right"
-  | "bottom-left"
-  | "bottom-center"
-  | "bottom-right";
+  "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 
 export interface ToasterProps {
   /** Where the stack sits. Default `bottom-right`. New toasts come in from that edge. */

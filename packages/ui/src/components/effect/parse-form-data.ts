@@ -6,8 +6,7 @@ import { fieldsFromSchema } from "./fields.js";
 import { decodeForm } from "./resolver.js";
 
 export type ParseFormDataResult<Output, Input extends FieldValues = FieldValues> =
-  | { success: true; data: Output }
-  | { success: false; errors: FieldErrors<Input> };
+  { success: true; data: Output } | { success: false; errors: FieldErrors<Input> };
 
 /**
  * Validates a posted `FormData` against an Effect `Schema.Struct`, on the server: for a Next.js

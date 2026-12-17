@@ -5,8 +5,7 @@ import { coercedBooleanFields, fieldsFromSchema } from "./fields.js";
 import { toFieldErrors } from "./resolver.js";
 
 export type ParseFormDataResult<Output, Input extends FieldValues = FieldValues> =
-  | { success: true; data: Output }
-  | { success: false; errors: FieldErrors<Input> };
+  { success: true; data: Output } | { success: false; errors: FieldErrors<Input> };
 
 /**
  * Validates a posted `FormData` against a Zod object schema, on the server: for a Next.js server

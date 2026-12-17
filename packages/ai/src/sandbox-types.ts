@@ -5,12 +5,7 @@ export interface SandboxResult {
 }
 
 export type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | JsonValue[]
-  | { [key: string]: JsonValue };
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 /**
  * A capability handler. Runs on the host (real Node process) — never inside
