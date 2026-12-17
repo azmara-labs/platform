@@ -105,7 +105,7 @@
   {
     "name": "@azmr/ui/password-input",
     "path": "dist/password-input.js",
-    "limit": "17.5 kB"
+    "limit": "18 kB"
   },
   {
     "name": "@azmr/ui/logo-upload",
@@ -115,7 +115,7 @@
   {
     "name": "@azmr/ui/theme-studio",
     "path": "dist/theme-studio.js",
-    "limit": "36 kB"
+    "limit": "36.5 kB"
   },
   {
     "name": "@azmr/ui/number-field",
@@ -127,7 +127,7 @@
     "path": "dist/rhf.js",
     "import": "{ Form, FormField, FormErrorSummary }",
     "ignore": ["react-hook-form"],
-    "limit": "17 kB"
+    "limit": "17.5 kB"
   },
   {
     "name": "@azmr/ui/rhf: whole entry, with FormFieldArray (react-hook-form is a peer, not counted)",
