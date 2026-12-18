@@ -3,16 +3,7 @@ export type ColumnSchema = Record<string, ColumnType>;
 
 /** Operators common to both a SQL WHERE clause and PostgREST's filter chain. */
 export type FilterOperator =
-  | "eq"
-  | "neq"
-  | "gt"
-  | "gte"
-  | "lt"
-  | "lte"
-  | "like"
-  | "ilike"
-  | "is"
-  | "in";
+  "eq" | "neq" | "gt" | "gte" | "lt" | "lte" | "like" | "ilike" | "is" | "in";
 
 export interface FilterCondition {
   column: string;
