@@ -24,7 +24,7 @@
 - MUI X's paid grid features: column pinning, row grouping, aggregation, pivot, tree data (planned after v1, section 9).
 - React Native, CSS-in-JS, a visual page builder, Storybook.
 
-## 2. Consumers and success criteria
+## 2. Pilot consumer and success criteria
 
 ### 2.1 Pilot: `app_azmara.io`
 
