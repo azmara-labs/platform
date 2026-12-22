@@ -8,7 +8,7 @@
 
 ## 1. Purpose and goals
 
-`@azmr/ui` becomes the Azmara design system and component library: Tailwind CSS v4, accessible primitives (Base UI), built-in motion and icons, and a **dynamic layer** that renders forms, grids, CRUD pages, dashboards and charts from configuration. It replaces MUI, MUI X and Toolpad Core in Azmara-controlled apps and is shaped by two real consumers (section 2).
+`@azmr/ui` becomes the Azmara design system and component library: Tailwind CSS v4, accessible primitives (Base UI), built-in motion and icons, and a **dynamic layer** that renders forms, grids, CRUD pages, dashboards and charts from configuration. It replaces MUI, MUI X and Toolpad Core in Azmara-controlled apps and is shaped by a real consumer, the pilot (section 2).
 
 | # | Goal |
 |---|---|
@@ -24,34 +24,20 @@
 - MUI X's paid grid features: column pinning, row grouping, aggregation, pivot, tree data (planned after v1, section 9).
 - React Native, CSS-in-JS, a visual page builder, Storybook.
 
-## 2. Consumers and success criteria
+## 2. Pilot consumer and success criteria
 
 ### 2.1 Pilot: `app_azmara.io`
 
 Next.js 16, React 19.2 (moving to 19.3), Tailwind 4, shadcn (`radix-nova`), lucide-react, Sonner. After Phases 0 and 1 land, the pilot swaps its local shadcn/Radix components for `@azmr/ui` incrementally. Tokens use shadcn's names, so old and new components look identical while they coexist.
 
-### 2.2 Consumer B: a large private enterprise PWA
-
-Generic profile only; no project details live in this repository.
-
-- About 520 source files and 80k lines, roughly half still JavaScript; React 19.3, Next.js 16, TypeScript 7.
-- MUI 9.4 + MUI X 9.14 + Toolpad Core 0.16, held together by `patch-package` patches against Toolpad's Account, CRUD and DashboardLayout files.
-- Heavy `sx` styling (1,000+ usages, ~300 theme-token reads) and 76 distinct MUI icons.
-- Hand-built tables far outnumber `DataGrid` use; the grid is server-side (paging, sorting, inline edit, row actions, CSV/print, column visibility) and uses **no** paid MUI X features.
-- A CRUD framework built on Toolpad's `DataSource` / `DataModel` / `List` / `Create` / `Edit` / `Show`, plus data-source cache, notifications, dialogs, dashboard layout, account menu, page header and breadcrumbs.
-- Offline PWA (IndexedDB, service worker), role-based navigation plus route-level access rules.
-- Advanced components worth a first-class home: debounced number and money inputs with forwarded refs, date/datetime/select/checkbox field wrappers, async picker comboboxes, session-expiry warning, sync-progress indicator, "new version available" prompt, error boundary, page loader, typed snackbar alerts, config-driven dashboard launcher cards, a loading-aware action button.
-- Backend is not Node: REST returning `{ items, totalCount, page, pageSize }`.
-- Charts are not used today; they are planned for future dashboard reports.
-
-### 2.3 Success criteria
+### 2.2 Success criteria
 
 | # | Criterion |
 |---|---|
 | SC1 | Pilot: shell and at least five screens on `@azmr/ui`, no functional regression, Lighthouse >= 96 on migrated routes (FCP < 1.5 s, LCP < 2.5 s, CLS < 0.1, TTI < 3.5 s). |
 | SC2 | axe-core reports zero serious or critical violations on every component demo; keyboard maps documented and tested. |
-| SC3 | Consumer B: one full entity (list, create, edit, show) runs on the CRUD layer in <= 30 lines of model configuration. |
-| SC4 | Zero `@mui/*` imports in migrated folders; codemods convert >= 80% of mechanical imports and `sx` usages automatically on a sample of Consumer B. |
+| SC3 | Pilot: one full entity (list, create, edit, show) runs on the CRUD layer in <= 30 lines of model configuration. |
+| SC4 | Zero `@mui/*` imports in migrated folders; codemods convert >= 80% of mechanical imports and `sx` usages automatically on a synthetic MUI sample app. |
 | SC5 | Size budgets enforced in CI per entry point (initial targets: Button < 2 KB gzip; DataGrid < 30 KB gzip excluding optional peers). |
 | SC6 | >= 90% line coverage in `packages/ui`; every component has an a11y test and a reduced-motion test where it animates. |
 
@@ -111,7 +97,7 @@ Each subpath is a separate build entry. Client entries (anything with state, eff
 
 ### 4.6 Versioning
 
-`0.x` until SC1 and SC2 are met on the pilot. `1.0` when the pilot and the Consumer B slice (SC3) are done.
+`0.x` until SC1 and SC2 are met on the pilot. `1.0` when the pilot, including its CRUD slice (SC3), is done.
 
 ### 4.7 Primitive engine policy
 
@@ -265,8 +251,8 @@ Sizes are relative (S, M, L). There is no deadline; each phase is built in depth
 | 1 Core components | Section 8.1; registry published; codemods v1 (imports, icons) | Pilot swaps Button/Input/Dialog; all components pass a11y tests | L |
 | 2 Forms and inputs | Section 8.2 incl. debounced Number/Money, date family, Combobox, rich text, adapters | Forms in pilot screens on `Field` + RHF; no `Controller` needed | L |
 | 3 App shell | Section 8.3 | Pilot shell + 5 screens migrated (SC1) | M |
-| 4 Data grid | Section 9 | Server-side grid in pilot and one Consumer B screen | L |
-| 5 Dynamic CRUD | Section 10 | One Consumer B entity on `Crud` in <= 30 lines (SC3) | L |
+| 4 Data grid | Section 9 | Server-side grid in a pilot screen | L |
+| 5 Dynamic CRUD | Section 10 | One pilot entity on `Crud` in <= 30 lines (SC3) | L |
 | 6 Charts and dashboards | Section 11 | A dashboard rendered from `ChartSpec` | M |
 | 7 Hardening to 1.0 | Pinning/grouping/Excel decision, perf pass, docs completion, API freeze | SC1-SC6 all met | M |
 
@@ -291,7 +277,7 @@ Team PAZM, project `@azmr/ui`: one **milestone per phase**; one issue per compon
 
 | # | Decision | Reason |
 |---|---|---|
-| D1 | `@azmr/ui` is a full component library, not "primitives only" | Owner's direction; two real consumers |
+| D1 | `@azmr/ui` is a full component library, not "primitives only" | Owner's direction |
 | D2 | Leave MUI entirely (no permanent MUI dependency) | Toolpad is archived and not recommended by MUI; patch-based upgrades are fragile |
 | D3 | Approach C: npm package primary, shadcn-compatible registry secondary | Single-fix upgrades plus an ownership escape hatch |
 | D4 | Base UI as the primitive layer, isolated in L2 | shadcn default since July 2026; MUI's own direction; swappable |
